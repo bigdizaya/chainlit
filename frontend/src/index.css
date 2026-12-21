@@ -547,8 +547,7 @@ html.theme-switching *::after {
 
 /* shared micro-label (eyebrows, labels) */
 #root .bayyan-answer-document__eyebrow,
-#root .bayyan-user-question__label,
-#root .bayyan-welcome-copy > p {
+#root .bayyan-user-question__label {
   font-family: var(--bn-font-ui);
   font-size: 11px;
   line-height: 1.2;
@@ -985,7 +984,7 @@ html[dir='rtl'] :is(#root, [data-mobile='true']) {
 
 /* -----------------------------------------------------------------------------
    4. WELCOME — a title page
-   logo · flanked eyebrow · two-line title · description · composer · imprint
+   logo · two-line title · composer · imprint
    ----------------------------------------------------------------------------- */
 #root #welcome-screen.bayyan-welcome-screen {
   width: min(100%, 760px);
@@ -1022,22 +1021,6 @@ html[dir='rtl'] :is(#root, [data-mobile='true']) {
   justify-items: center;
   gap: 0;
 }
-#root .bayyan-welcome-copy > p {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  margin: 0 0 22px;
-  color: var(--bn-gold-text);
-  animation: bn-rise 0.9s 0.06s var(--bn-ease) both;
-}
-#root .bayyan-welcome-copy > p::before,
-#root .bayyan-welcome-copy > p::after {
-  content: '';
-  width: 30px;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.55;
-}
 #root .bayyan-welcome-copy > h1 {
   max-width: 100%;
   margin: 0;
@@ -1066,15 +1049,6 @@ html[dir='rtl'] :is(#root, [data-mobile='true']) {
   -webkit-background-clip: text;
   background-clip: text;
   animation: bn-shimmer 9s linear infinite;
-}
-#root .bayyan-welcome-copy > span {
-  max-width: 34em;
-  margin-top: 22px;
-  font-size: 17px;
-  line-height: 1.6;
-  color: var(--bn-text-2);
-  text-wrap: balance;
-  animation: bn-rise 1s 0.2s var(--bn-ease) both;
 }
 /* imprint line under the composer */
 #root .bayyan-welcome-imprint {
@@ -3344,7 +3318,6 @@ html[dir='rtl'] :is(#root, [data-mobile='true']) [data-sidebar='header'] > div {
 }
 html[dir='rtl'] #root .bayyan-answer-document__eyebrow,
 html[dir='rtl'] #root .bayyan-user-question__label,
-html[dir='rtl'] #root .bayyan-welcome-copy > p,
 html[dir='rtl'] :is(#root, [data-mobile='true']) [data-sidebar='group-label'] {
   letter-spacing: 0;
   text-transform: none;
@@ -3362,8 +3335,7 @@ html[dir='rtl'] :is(#root, [data-mobile='true']) [data-sidebar='group-label'] {
   text-transform: none;
   font-family: 'IBM Plex Sans Arabic', var(--bn-font-ui);
 }
-html[dir='rtl'] #root .bayyan-answer-document__eyebrow,
-html[dir='rtl'] #root .bayyan-welcome-copy > p {
+html[dir='rtl'] #root .bayyan-answer-document__eyebrow {
   font-size: 13px;
 }
 html[dir='rtl'] #root .bayyan-user-question__label {
@@ -3497,18 +3469,12 @@ html[dir='rtl'] #root #message-composer #chat-input:placeholder-shown {
   #root .bayyan-welcome-logo {
     height: 30px;
   }
-  #root .bayyan-welcome-copy > p {
-    margin-bottom: 12px;
-  }
   #root .bayyan-welcome-copy > h1 {
     font-size: clamp(40px, min(4.9vw, 8.2vh), 70px);
   }
   html[dir='rtl'] #root .bayyan-welcome-copy > h1 {
     font-size: clamp(38px, min(4.4vw, 7.2vh), 62px);
     line-height: 1.55;
-  }
-  #root .bayyan-welcome-copy > span {
-    margin-top: 12px;
   }
   #root #message-composer.is-welcome {
     margin-top: 26px;
@@ -3646,25 +3612,11 @@ html[dir='rtl'] #root #message-composer #chat-input:placeholder-shown {
   #root .bayyan-welcome-logo {
     height: 32px;
   }
-  #root .bayyan-welcome-copy > p {
-    margin-bottom: 18px;
-    font-size: 10.5px;
-    gap: 10px;
-  }
-  #root .bayyan-welcome-copy > p::before,
-  #root .bayyan-welcome-copy > p::after {
-    width: 20px;
-  }
   #root .bayyan-welcome-copy > h1 {
     font-size: 44px;
   }
   html[dir='rtl'] #root .bayyan-welcome-copy > h1 {
     font-size: 46px;
-  }
-  #root .bayyan-welcome-copy > span {
-    margin-top: 16px;
-    font-size: 16px;
-    padding-inline: 8px;
   }
   #root #message-composer.is-welcome {
     margin-top: 30px;

@@ -26,7 +26,6 @@ import { modesState } from '@chainlit/react-client';
 import { useTranslation } from 'components/i18n/Translator';
 
 import { useQuery } from '@/hooks/query';
-import { useIsMobile } from '@/hooks/use-mobile';
 
 import {
   IAttachment,
@@ -54,6 +53,12 @@ interface Props {
   onFileUploadError: (error: string) => void;
   autoScrollRef: MutableRefObject<boolean>;
 }
+
+// BAYYAN: true on phones and tablets, whose keyboard is drawn on screen.
+const usesOnScreenKeyboard = () =>
+  typeof window !== 'undefined' &&
+  typeof window.matchMedia === 'function' &&
+  window.matchMedia('(hover: none) and (pointer: coarse)').matches;
 
 export default function MessageComposer({
   fileSpec,
@@ -94,7 +99,10 @@ export default function MessageComposer({
   const disabled =
     _disabled || submitting || !!attachments.find((a) => !a.uploaded);
 
-  const isMobile = useIsMobile();
+  // BAYYAN: read once, before the first paint. useIsMobile() is false on the
+  // first render, so the dock composer that mounts after the first question
+  // took the focus on phones and kept the keyboard open.
+  const [onScreenKeyboard] = useState(usesOnScreenKeyboard);
 
   // Get/set available modes from state - selections are tracked via the 'default' flag on options
   const [modes, setModes] = useRecoilState(modesState);
@@ -288,6 +296,15 @@ export default function MessageComposer({
       return;
     }
 
+    // BAYYAN: close the on-screen keyboard on send. The browser does not
+    // shrink the page for the keyboard: it slides the page up to keep the
+    // composer in view, which pushed the question and the search progress
+    // above the screen and left an empty band over the keyboard. Chat apps
+    // drop the keyboard on send for the same reason.
+    if (onScreenKeyboard) {
+      inputRef.current?.blur();
+    }
+
     setSubmitting(true);
     let sent = false;
 
@@ -319,6 +336,7 @@ export default function MessageComposer({
     setAttachments,
     onSubmit,
     onReply,
+    onScreenKeyboard,
     t
   ]);
 
@@ -352,7 +370,7 @@ export default function MessageComposer({
       <Input
         ref={inputRef}
         id="chat-input"
-        autoFocus={!isMobile}
+        autoFocus={!onScreenKeyboard}
         selectedCommand={selectedCommand}
         setSelectedCommand={setSelectedCommand}
         onChange={onInputChange}

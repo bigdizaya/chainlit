@@ -4,11 +4,9 @@ type BayyanTranslation = {
   bayyan: {
     language: Record<'label' | BayyanLocale, string>;
     welcome: {
-      eyebrow: string;
       title: string;
       titleLead: string;
       titleAccent: string;
-      description: string;
       imprint: {
         originalTexts: string;
         traceableSources: string;
@@ -58,12 +56,9 @@ export const BAYYAN_TRANSLATIONS: Record<BayyanLocale, BayyanTranslation> = {
         es: 'Español'
       },
       welcome: {
-        eyebrow: 'RECHERCHE DOCUMENTAIRE',
         title: 'Que souhaitez-vous éclaircir ?',
         titleLead: 'Que souhaitez-vous',
         titleAccent: 'éclaircir ?',
-        description:
-          'Interrogez la bibliothèque et retrouvez les passages utilisés dans chaque réponse.',
         imprint: {
           originalTexts: 'Textes arabes originaux',
           traceableSources: 'Sources traçables'
@@ -123,11 +118,9 @@ export const BAYYAN_TRANSLATIONS: Record<BayyanLocale, BayyanTranslation> = {
         es: 'Español'
       },
       welcome: {
-        eyebrow: 'بحث موثّق',
         title: 'ما الذي ترغب في توضيحه؟',
         titleLead: 'ما الذي ترغب',
         titleAccent: 'في توضيحه؟',
-        description: 'اسأل المكتبة واعثر على المقاطع المستخدمة في كل إجابة.',
         imprint: {
           originalTexts: 'نصوص عربية أصلية',
           traceableSources: 'مصادر قابلة للتتبّع'
@@ -186,12 +179,9 @@ export const BAYYAN_TRANSLATIONS: Record<BayyanLocale, BayyanTranslation> = {
         es: 'Español'
       },
       welcome: {
-        eyebrow: 'DOCUMENTARY RESEARCH',
         title: 'What would you like to clarify?',
         titleLead: 'What would you like',
         titleAccent: 'to clarify?',
-        description:
-          'Search the library and find the passages used in every answer.',
         imprint: {
           originalTexts: 'Original Arabic texts',
           traceableSources: 'Traceable sources'
@@ -251,12 +241,9 @@ export const BAYYAN_TRANSLATIONS: Record<BayyanLocale, BayyanTranslation> = {
         es: 'Español'
       },
       welcome: {
-        eyebrow: 'INVESTIGACIÓN DOCUMENTAL',
         title: '¿Qué desea aclarar?',
         titleLead: '¿Qué desea',
         titleAccent: 'aclarar?',
-        description:
-          'Consulte la biblioteca y encuentre los pasajes utilizados en cada respuesta.',
         imprint: {
           originalTexts: 'Textos árabes originales',
           traceableSources: 'Fuentes rastreables'

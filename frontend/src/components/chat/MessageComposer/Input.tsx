@@ -35,6 +35,7 @@ interface Props {
 
 export interface InputMethods {
   reset: () => void;
+  blur: () => void;
   setValueExtern: (value: string, options?: { focus?: boolean }) => void;
 }
 
@@ -99,6 +100,7 @@ const Input = forwardRef<InputMethods, Props>(
 
     useImperativeHandle(ref, () => ({
       reset,
+      blur: () => textareaRef.current?.blur(),
       setValueExtern: (value: string, options?: { focus?: boolean }) => {
         setValue(value);
         onChange(value);

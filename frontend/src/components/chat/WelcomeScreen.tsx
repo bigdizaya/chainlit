@@ -90,8 +90,10 @@ export default function WelcomeScreen(props: Props) {
       )}
     >
       <div className="bayyan-welcome-brand">{logo}</div>
+      {/* BAYYAN: the title alone above the composer. The imprint under the
+          composer already says what the library offers; an eyebrow and a
+          description on top made the page read as a wall of text on phones. */}
       <div className="bayyan-welcome-copy">
-        <p>{t('bayyan.welcome.eyebrow')}</p>
         <h1>
           <span className="bayyan-welcome-title__lead">
             {t('bayyan.welcome.titleLead')}
@@ -100,7 +102,6 @@ export default function WelcomeScreen(props: Props) {
             {t('bayyan.welcome.titleAccent')}
           </em>
         </h1>
-        <span>{t('bayyan.welcome.description')}</span>
       </div>
       <MessageComposer {...props} />
       <p className="bayyan-welcome-imprint">
